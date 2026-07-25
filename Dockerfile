@@ -1,10 +1,12 @@
 FROM golang:1.23-alpine AS build
 
+ARG TARGETOS TARGETARCH
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/m365-native ./cmd/server
+RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
+    go build -trimpath -ldflags="-s -w" -o /out/m365-native ./cmd/server
 
 FROM alpine:3.20
 RUN addgroup -S m365 && adduser -S -G m365 m365 \

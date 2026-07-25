@@ -81,7 +81,6 @@ func TestAdaptiveToolCallLimitSerializesDependentOrMutatingCalls(t *testing.T) {
 		t.Fatalf("got %d, want 1", got)
 	}
 }
-
 func TestAdaptiveToolCallLimitAllowsIndependentReadOnlyCalls(t *testing.T) {
 	calls := []detectedToolCall{{Name: "read_file"}, {Name: "search_code"}}
 	if got := adaptiveToolCallLimit(calls, 4); got != 4 {
